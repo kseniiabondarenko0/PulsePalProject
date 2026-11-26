@@ -20,6 +20,13 @@
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/tvAccount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textSize="12sp" />
+
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
@@ -82,7 +89,15 @@
                 android:layout_marginStart="8dp"
                 android:layout_weight="1"
                 android:text="@string/button_clear" />
+
+
         </LinearLayout>
+        <Button
+            android:id="@+id/btnSignOut"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="@string/button_sign_out" />
 
     </LinearLayout>
 </ScrollView>

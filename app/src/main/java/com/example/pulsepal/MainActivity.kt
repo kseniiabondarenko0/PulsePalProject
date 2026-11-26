@@ -3,8 +3,11 @@ package com.example.pulsepal
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import android.content.Intent
+import com.google.firebase.auth.FirebaseAuth
 
 class MainActivity : AppCompatActivity() {
 
@@ -16,7 +19,17 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val user = FirebaseAuth.getInstance().currentUser
+        if (user == null){
+            goToLogin()
+            return
+        }
+
+
         setContentView(R.layout.activity_main)
+
+        findViewById<TextView>(R.id.tvAccount).text =
+            getString(R.string.account_info, user.email, user.uid)
 
         etRecordingId = findViewById(R.id.etRecordingId)
         etStartSec = findViewById(R.id.etStartSec)
@@ -27,8 +40,15 @@ class MainActivity : AppCompatActivity() {
         btnReview.setOnClickListener {
             val interval = readInterval()
             if (interval != null) {
-                // TODO: open the details screen and pass the three numbers to it.
-                // I have not learned how to do this yet, to be asked.
+                // отправляем конверт
+                val bundle = Bundle()
+                bundle.putInt("recording_id", interval.recordingId)
+                bundle.putInt("start_sec", interval.startSec)
+                bundle.putInt("length_sec", interval.lengthSec)
+
+                val intent = Intent(this, DetailsActivity::class.java)
+                intent.putExtras(bundle)
+                startActivity(intent)
                 Toast.makeText(this, "Data is correct", Toast.LENGTH_SHORT).show()
             }
         }
@@ -39,6 +59,18 @@ class MainActivity : AppCompatActivity() {
             etLengthSec.text.clear()
             etRecordingId.requestFocus()
         }
+
+        findViewById<Button>(R.id.btnSignOut).setOnClickListener {
+            FirebaseAuth.getInstance().signOut()
+            goToLogin()
+        }
+    }
+
+    private fun goToLogin() {
+        val intent = Intent(this, LoginActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        startActivity(intent)
+        finish()
     }
 
     private fun readInterval(): EcgInterval? {

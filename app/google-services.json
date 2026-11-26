@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "430023776910",
+    "project_id": "madproject-70c3e",
+    "storage_bucket": "madproject-70c3e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:430023776910:android:21e027d3838ed40e2ec7df",
+        "android_client_info": {
+          "package_name": "com.example.pulsepal"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDMkl-ABTsliElHzu-CNiPBaPdc4_OK1Jo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
