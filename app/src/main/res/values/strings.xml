@@ -66,4 +66,11 @@
     <string name="error_password_mismatch">The passwords do not match</string>
     <string name="account_info">Signed in as %1$s\nUID: %2$s</string>
 
+    //user profile
+    <string name="title_profile">Your profile</string>
+    <string name="hint_display_name">Display name, e.g. Alex</string>
+    <string name="hint_language">Preferred language, e.g. en</string>
+    <string name="button_preview">Preview profile</string>
+    <string name="profile_preview">Not saved to the cloud yet\nName: %1$s\nLanguage: %2$s\nUID: %3$s</string>
+
 </resources>

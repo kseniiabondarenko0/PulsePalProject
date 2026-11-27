@@ -64,6 +64,25 @@ class MainActivity : AppCompatActivity() {
             FirebaseAuth.getInstance().signOut()
             goToLogin()
         }
+
+        val etDisplayName = findViewById<EditText>(R.id.etDisplayName)
+        val etLanguage = findViewById<EditText>(R.id.etLanguage)
+        val tvProfilePreview = findViewById<TextView>(R.id.tvProfilePreview)
+
+        findViewById<Button>(R.id.btnPreview).setOnClickListener {
+            val profile = UserProfile(
+                uid = user.uid,
+                displayName = etDisplayName.text.toString().trim(),
+                preferredLanguage = etLanguage.text.toString().trim().ifEmpty { "en" }
+            )
+
+            tvProfilePreview.text = getString(
+                R.string.profile_preview,
+                profile.displayName,
+                profile.preferredLanguage,
+                profile.uid
+            )
+        }
     }
 
     private fun goToLogin() {
