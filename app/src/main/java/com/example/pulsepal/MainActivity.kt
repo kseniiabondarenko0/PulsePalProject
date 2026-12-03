@@ -7,7 +7,10 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import android.content.Intent
+import androidx.lifecycle.lifecycleScope
+import com.example.pulsepal.firebase.UserProfile
 import com.google.firebase.auth.FirebaseAuth
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
@@ -24,6 +27,7 @@ class MainActivity : AppCompatActivity() {
             goToLogin()
             return
         }
+
 
 
         setContentView(R.layout.activity_main)

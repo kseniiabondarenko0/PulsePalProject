@@ -1,5 +1,6 @@
 package com.example.pulsepal
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
@@ -31,6 +32,11 @@ class DetailsActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvLength).text = getString(R.string.seconds_value, lengthSec)
         findViewById<TextView>(R.id.tvEnd).text = getString(R.string.seconds_value, endSec)
 
+        findViewById<Button>(R.id.btnShowEcg).setOnClickListener {
+            val intent = Intent(this, EcgResultActivity::class.java)
+            intent.putExtras(bundle)
+            startActivity(intent)
+        }
 
         // finish() closes this screen and we are back on the form
         findViewById<Button>(R.id.btnBack).setOnClickListener {

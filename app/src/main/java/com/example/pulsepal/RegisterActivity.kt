@@ -13,14 +13,20 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import com.example.pulsepal.firebase.FirestoreClass
+import kotlinx.coroutines.launch
+import com.example.pulsepal.firebase.UserProfile
 import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthUserCollisionException
+import com.google.firebase.auth.FirebaseUser
 
 
 //test1@example.com, пароль Abcdef1!,
 class RegisterActivity : AppCompatActivity() {
 
+    private lateinit var nameInput: EditText
     private lateinit var emailInput: EditText
     private lateinit var passwordInput: EditText
     private lateinit var confirmInput: EditText
@@ -34,6 +40,7 @@ class RegisterActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_register)
 
+        nameInput = findViewById(R.id.nameInput)
         emailInput = findViewById(R.id.emailInput)
         passwordInput = findViewById(R.id.passwordInput)
         confirmInput = findViewById(R.id.confirmInput)
@@ -94,14 +101,21 @@ class RegisterActivity : AppCompatActivity() {
     }
 
     private fun attemptRegistration() {
+        nameInput.error = null
         emailInput.error = null
         passwordInput.error = null
         confirmInput.error = null
 
+        val name = nameInput.text.toString().trim()
         val email = emailInput.text.toString().trim()
         val password = passwordInput.text.toString()
         val confirm = confirmInput.text.toString()
 
+        if (name.isEmpty()) {
+            nameInput.error = getString(R.string.error_name_empty)
+            nameInput.requestFocus()
+            return
+        }
         if (email.isEmpty()) {
             emailInput.error = getString(R.string.error_email_empty)
             emailInput.requestFocus()
@@ -140,13 +154,33 @@ class RegisterActivity : AppCompatActivity() {
                 registerButton.isEnabled = true
 
                 if (task.isSuccessful) {
+                    val firebaseUser: FirebaseUser = task.result!!.user!!
 
-                    auth.signOut()
+                    val profile = UserProfile(
+                        uid = firebaseUser.uid,
+                        displayName = name,
+                        email = email,
+                        preferredLanguage = "en"
+                    )
 
-                    val reply = Intent()
-                    reply.putExtra("registered_email", email)
-                    setResult(RESULT_OK, reply)
-                    finish()
+                    registerButton.isEnabled = false
+
+                    lifecycleScope.launch {
+                        try {
+                            FirestoreClass().registerOrUpdateUser(profile)
+                            Toast.makeText(this@RegisterActivity, R.string.profile_saved, Toast.LENGTH_SHORT).show()
+                        } catch (e: Exception) {
+                            Log.e("PulsePal", "Profile save failed", e)
+                            Toast.makeText(this@RegisterActivity, R.string.error_profile_save, Toast.LENGTH_LONG).show()
+                        }
+
+                        auth.signOut()
+
+                        val reply = Intent()
+                        reply.putExtra("registered_email", email)
+                        setResult(RESULT_OK, reply)
+                        finish()
+                    }
                 } else if (task.exception is FirebaseAuthUserCollisionException) {
                     emailInput.error = getString(R.string.error_email_taken)
                     emailInput.requestFocus()

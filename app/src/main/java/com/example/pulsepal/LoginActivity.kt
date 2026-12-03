@@ -106,6 +106,8 @@ class LoginActivity : AppCompatActivity() {
             task -> loginButton.isEnabled = true
 
             if (task.isSuccessful) {
+
+
                 openMainScreen()
             } else if(task.exception is FirebaseAuthInvalidCredentialsException || task.exception is FirebaseAuthInvalidUserException){
                 passwordInput.error = getString(R.string.error_login_failed)
@@ -118,7 +120,10 @@ class LoginActivity : AppCompatActivity() {
             }
 
 
+
         }
+
+
 
     }
     private fun openMainScreen(){

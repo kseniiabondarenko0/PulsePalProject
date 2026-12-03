@@ -38,7 +38,7 @@
     <string name="link_create_account">No account yet? Create one here!</string>
 
 
-// activity register
+    // activity register
     <string name="title_register">Create a demo account</string>
     <string name="intro_register">Choose made-up credentials.</string>
     <string name="label_confirm">Confirm password *</string>
@@ -73,4 +73,13 @@
     <string name="button_preview">Preview profile</string>
     <string name="profile_preview">Not saved to the cloud yet\nName: %1$s\nLanguage: %2$s\nUID: %3$s</string>
 
+
+    //ecg result screen
+    <string name="button_show_ecg">Show ECG</string>
+    <string name="title_ecg_result">ECG result</string>
+    <string name="label_name">Name *</string>
+    <string name="hint_name">e.g. Alex</string>
+    <string name="error_name_empty">Enter your name</string>
+    <string name="profile_saved">Profile saved</string>
+    <string name="error_profile_save">Account created, but the profile was not saved</string>
 </resources>

@@ -94,10 +94,17 @@
         </LinearLayout>
 
         <Button
-            android:id="@+id/btnBack"
+            android:id="@+id/btnShowEcg"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
+            android:text="@string/button_show_ecg" />
+
+        <Button
+            android:id="@+id/btnBack"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:text="@string/button_back" />
 
     </LinearLayout>
