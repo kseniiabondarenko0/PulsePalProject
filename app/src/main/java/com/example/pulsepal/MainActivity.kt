@@ -11,6 +11,11 @@ import androidx.lifecycle.lifecycleScope
 import com.example.pulsepal.firebase.UserProfile
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.launch
+import android.util.Log
+import android.view.View
+import android.widget.ProgressBar
+import com.example.pulsepal.firebase.FirestoreClass
+import kotlin.coroutines.cancellation.CancellationException
 
 class MainActivity : AppCompatActivity() {
 
@@ -19,6 +24,16 @@ class MainActivity : AppCompatActivity() {
     private lateinit var etLengthSec: EditText
     private lateinit var btnReview: Button
     private lateinit var btnClear: Button
+
+    private lateinit var btnUpdate: Button
+
+    private val firestore = FirestoreClass()
+    private lateinit var etDisplayName: EditText
+    private lateinit var etLanguage: EditText
+    private lateinit var tvStatus: TextView
+    private lateinit var progress: ProgressBar
+    private lateinit var btnSave: Button
+    private lateinit var btnLoad: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,6 +55,9 @@ class MainActivity : AppCompatActivity() {
         etLengthSec = findViewById(R.id.etLengthSec)
         btnReview = findViewById(R.id.btnReview)
         btnClear = findViewById(R.id.btnClear)
+
+        btnUpdate = findViewById(R.id.btnUpdate)
+        btnUpdate.setOnClickListener { updateLanguage(user.uid) }
 
         btnReview.setOnClickListener {
             val interval = readInterval()
@@ -69,24 +87,109 @@ class MainActivity : AppCompatActivity() {
             goToLogin()
         }
 
-        val etDisplayName = findViewById<EditText>(R.id.etDisplayName)
-        val etLanguage = findViewById<EditText>(R.id.etLanguage)
-        val tvProfilePreview = findViewById<TextView>(R.id.tvProfilePreview)
+        etDisplayName = findViewById(R.id.etDisplayName)
+        etLanguage = findViewById(R.id.etLanguage)
+        tvStatus = findViewById(R.id.tvProfilePreview)
+        progress = findViewById(R.id.dataProgress)
+        btnSave = findViewById(R.id.btnSave)
+        btnLoad = findViewById(R.id.btnLoad)
 
-        findViewById<Button>(R.id.btnPreview).setOnClickListener {
-            val profile = UserProfile(
-                uid = user.uid,
-                displayName = etDisplayName.text.toString().trim(),
-                preferredLanguage = etLanguage.text.toString().trim().ifEmpty { "en" }
-            )
-
-            tvProfilePreview.text = getString(
-                R.string.profile_preview,
-                profile.displayName,
-                profile.preferredLanguage,
-                profile.uid
-            )
+        btnSave.setOnClickListener {
+            saveProfile(user.uid, user.email ?: "")
         }
+
+        btnLoad.setOnClickListener {
+            loadProfile(user.uid)
+        }
+    }
+
+
+    private fun saveProfile(userId: String, email: String) {
+        val name = etDisplayName.text.toString().trim()
+        val language = etLanguage.text.toString().trim()
+
+        if (name.isEmpty() || name.length > 80 || language.length > 30) {
+            tvStatus.setText(R.string.error_profile_input)
+            return
+        }
+
+        val hasNonLatin = name.any {
+            it.isLetter() && Character.UnicodeScript.of(it.code) != Character.UnicodeScript.LATIN
+        }
+        if (hasNonLatin) {
+            etDisplayName.error = getString(R.string.error_name_latin)
+            etDisplayName.requestFocus()
+            return
+        }
+
+        setBusy(true)
+
+        lifecycleScope.launch {
+            try {
+                firestore.registerOrUpdateUser(UserProfile(userId, name, email, language))
+                tvStatus.setText(R.string.profile_saved)
+            } catch (e: Exception) {
+                Log.e("PulsePal", "Save failed", e)
+                tvStatus.setText(R.string.error_save_failed)
+            }
+            setBusy(false)
+        }
+    }
+    private fun loadProfile(userId: String) {
+        setBusy(true)
+
+        lifecycleScope.launch {
+            try {
+                val data = firestore.loadUserData(userId)
+                if (data == null) {
+                    etDisplayName.text.clear()
+                    etLanguage.text.clear()
+                    tvStatus.setText(R.string.profile_missing)
+                } else {
+                    val profile = UserProfile.fromMap(data)
+                    if (profile == null) {
+                        tvStatus.setText(R.string.profile_invalid)
+                    } else {
+                        etDisplayName.setText(profile.displayName)
+                        etLanguage.setText(profile.preferredLanguage)
+                        tvStatus.setText(R.string.profile_loaded)
+                    }
+                }
+            } catch (e: Exception) {
+                Log.e("PulsePal", "Load failed", e)
+                tvStatus.setText(R.string.error_load_failed)
+            }
+            setBusy(false)
+        }
+    }
+
+    private fun updateLanguage(userId: String) {
+        val language = etLanguage.text.toString().trim()
+
+        if (language.length > 30) {
+            tvStatus.setText(R.string.error_profile_input)
+            return
+        }
+
+        setBusy(true)
+
+        lifecycleScope.launch {
+            try {
+                firestore.updateUserData(userId, mapOf("preferredLanguage" to language))
+                tvStatus.setText(R.string.language_updated)
+            } catch (e: Exception) {
+                Log.e("PulsePal", "Update failed", e)
+                tvStatus.setText(R.string.error_update_failed)
+            }
+            setBusy(false)
+        }
+    }
+
+    private fun setBusy(busy: Boolean) {
+        progress.visibility = if (busy) View.VISIBLE else View.GONE
+        btnSave.isEnabled = !busy
+        btnLoad.isEnabled = !busy
+        btnUpdate.isEnabled = !busy
     }
 
     private fun goToLogin() {
@@ -129,6 +232,7 @@ class MainActivity : AppCompatActivity() {
 
         return EcgInterval(recordingId, startSec, lengthSec)
     }
+
 
     private fun showError(messageId: Int, field: EditText) {
         Toast.makeText(this, getString(messageId), Toast.LENGTH_SHORT).show()

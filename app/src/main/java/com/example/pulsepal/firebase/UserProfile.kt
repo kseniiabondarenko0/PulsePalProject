@@ -18,18 +18,21 @@ data class UserProfile(
          * @return A `User` object containing the mapped data.
          *
          */
-        fun fromMap(data: Map<String, Any?>): UserProfile {
+        fun fromMap(data: Map<String, Any?>): UserProfile? {
             return UserProfile(
+
                 // Retrieve the "id" field as a string, or use an empty string if it's missing
-                uid = data["id"] as? String ?: "",
+                uid = data["uid"] as? String ?: "",
 
                 // Retrieve the "name" field as a nullable string
-                displayName = data["name"] as? String?: "",
+                displayName = data["displayName"] as? String?: return null,
 
                 // Retrieve the "email" field as a string, or use an empty string if it's missing
                 email = data["email"] as? String ?: "",
 
-                preferredLanguage = data["preferred language"] as? String?: ""
+                preferredLanguage = data["preferredLanguage"] as? String?: return null
+
+
 
 
             )
