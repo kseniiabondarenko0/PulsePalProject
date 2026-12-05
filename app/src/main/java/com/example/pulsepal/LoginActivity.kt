@@ -28,7 +28,7 @@ class LoginActivity : AppCompatActivity() {
 
     private val registrationLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
-    ) {x
+    ) {
         result ->
         if (result.resultCode == RESULT_OK){
             val email = result.data?.getStringExtra("registered_email")

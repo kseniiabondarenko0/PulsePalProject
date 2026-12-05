@@ -59,6 +59,7 @@
     <string name="error_start">Start cannot be negative</string>
     <string name="error_length">Length must be between 5 and 60 seconds</string>
     <string name="button_sign_out">Sign out</string>
+    <string name="error_name_long">Name can be up to 80 characters</string>
 
     <string name="title_profile">Your profile</string>
     <string name="hint_display_name">Display name, e.g. Alex</string>

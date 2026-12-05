@@ -116,6 +116,11 @@ class RegisterActivity : AppCompatActivity() {
             nameInput.requestFocus()
             return
         }
+        if (name.length > 80) {
+            nameInput.error = getString(R.string.error_name_long)
+            nameInput.requestFocus()
+            return
+        }
         if (email.isEmpty()) {
             emailInput.error = getString(R.string.error_email_empty)
             emailInput.requestFocus()
