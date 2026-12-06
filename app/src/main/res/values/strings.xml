@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">PulsePal</string>
 
-<!--    general  -->
+    <!--    general  -->
     <string name="button_back">Back</string>
     <string name="label_email">Email *</string>
     <string name="label_password">Password *</string>
@@ -22,7 +22,7 @@
     <string name="error_login_failed">Incorrect email or password.</string>
     <string name="error_network_login">Could not sign in. Check your connection and try again.</string>
 
-<!--Register Activity-->
+    <!--Register Activity-->
     <string name="title_register">Create a demo account</string>
     <string name="intro_register">Choose made-up credentials.</string>
     <string name="label_name">Name *</string>
