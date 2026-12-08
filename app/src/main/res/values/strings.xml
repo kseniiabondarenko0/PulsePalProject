@@ -92,4 +92,10 @@
 
     <!-- EcgResultActivity -->
     <string name="title_ecg_result">ECG result</string>
+
+    <!-- Recycler view -->
+    <string name="recording_title">Recording %1$d</string>
+    <string name="recording_meta">ECG · lead II · 500 Hz</string>
+    <string name="title_recordings">Recordings</string>
+    <string name="button_choose_recording">Choose from list</string>
 </resources>

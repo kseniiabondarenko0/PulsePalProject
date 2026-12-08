@@ -54,6 +54,10 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        findViewById<Button>(R.id.btnChooseRecording).setOnClickListener {
+            startActivity(Intent(this, RecordingsActivity::class.java))
+        }
+
         btnClear.setOnClickListener {
             etRecordingId.text.clear()
             etStartSec.text.clear()
