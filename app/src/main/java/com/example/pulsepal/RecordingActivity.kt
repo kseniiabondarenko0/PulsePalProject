@@ -7,12 +7,13 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
+//памагите
 class RecordingsActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_recordings)
 
-        val recordings = (1..10).map { Recording(it) }   // demo data
+        val recordings = (1..30).map { Recording(it) }   // demo data
 
         findViewById<Button>(R.id.btnBack).setOnClickListener { finish() }
 

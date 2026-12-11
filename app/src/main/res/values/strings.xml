@@ -98,4 +98,12 @@
     <string name="recording_meta">ECG · lead II · 500 Hz</string>
     <string name="title_recordings">Recordings</string>
     <string name="button_choose_recording">Choose from list</string>
+    <!-- Navigation drawer -->
+    <string name="nav_new_interval">New interval</string>
+    <string name="nav_recordings">Recordings</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_about">About &amp; data source</string>
+    <string name="nav_sign_out">Sign out</string>
+    <string name="nav_avatar_description">Profile picture</string>
+    <string name="nav_no_name">No name yet</string>
 </resources>
