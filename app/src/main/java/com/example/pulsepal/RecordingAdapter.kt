@@ -3,32 +3,80 @@ package com.example.pulsepal
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
 class RecordingAdapter(
-    private val items: List<Recording>,
-    private val onClick: (Recording) -> Unit
-) : RecyclerView.Adapter<RecordingAdapter.VH>() {
 
-    class VH(view: View) : RecyclerView.ViewHolder(view) {
-        val title: TextView = view.findViewById(R.id.tvRecordingTitle)
-        val meta: TextView = view.findViewById(R.id.tvRecordingMeta)
+    private val recordings: MutableList<Recording>,
+
+    // called every time the list size changes
+    private val onListChanged: (Int) -> Unit,
+
+    // called when an item is clicked
+    private val onItemClick: (Recording) -> Unit
+
+) : RecyclerView.Adapter<RecordingAdapter.RecordingViewHolder>() {
+
+    // Holds the views of one item
+    class RecordingViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val imageView: ImageView = itemView.findViewById(R.id.recordingImageView)
+        val nameTextView: TextView = itemView.findViewById(R.id.nameTextView)
+        val durationTextView: TextView = itemView.findViewById(R.id.durationTextView)
+        val deleteButton: Button = itemView.findViewById(R.id.deleteButton)
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
+    // Creates a new item from the XML layout
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecordingViewHolder {
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_recording, parent, false)
-        return VH(view)
+        return RecordingViewHolder(view)
     }
 
-    override fun onBindViewHolder(holder: VH, position: Int) {
-        val rec = items[position]
-        val ctx = holder.itemView.context
-        holder.title.text = ctx.getString(R.string.recording_title, rec.id)
-        holder.meta.text = ctx.getString(R.string.recording_meta)
-        holder.itemView.setOnClickListener { onClick(rec) }
+    // Puts the data of one recording into the item
+    override fun onBindViewHolder(holder: RecordingViewHolder, position: Int) {
+        val recording = recordings[position]
+        val context = holder.itemView.context
+
+        holder.nameTextView.text = context.getString(R.string.recording_title, recording.id)
+        holder.durationTextView.text = context.getString(R.string.recording_duration, recording.durationMin)
+        holder.imageView.setImageResource(recording.imageResId)
+
+        holder.itemView.setOnClickListener {
+            onItemClick(recording)
+        }
+
+        holder.deleteButton.setOnClickListener {
+            removeRecording(recording.id)
+        }
     }
 
-    override fun getItemCount() = items.size
+    // How many items the list has
+    override fun getItemCount(): Int {
+        return recordings.size
+    }
+
+    // Adds a recording at the top of the list
+    fun addRecording(recording: Recording) {
+        recordings.add(0, recording)
+        notifyItemInserted(0)
+        onListChanged(recordings.size)
+    }
+
+    // Removes the recording with this id
+    private fun removeRecording(recordingId: Int) {
+        val position = recordings.indexOfFirst { recording ->
+            recording.id == recordingId
+        }
+
+        if (position == -1) {
+            return
+        }
+
+        recordings.removeAt(position)
+        notifyItemRemoved(position)
+        onListChanged(recordings.size)
+    }
 }

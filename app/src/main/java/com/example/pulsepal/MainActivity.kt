@@ -4,11 +4,10 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import android.content.Intent
 import com.google.firebase.auth.FirebaseAuth
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : BaseActivity() {
 
     private lateinit var etRecordingId: EditText
     private lateinit var etStartSec: EditText
@@ -26,17 +25,17 @@ class MainActivity : AppCompatActivity() {
 
         setContentView(R.layout.activity_main)
 
-        val btnProfile = findViewById<Button>(R.id.btnProfile)
-        btnProfile.text = user.email?.take(1)?.uppercase() ?: "?"
-        btnProfile.setOnClickListener {
-            startActivity(Intent(this, ProfileActivity::class.java))
-        }
-
         etRecordingId = findViewById(R.id.etRecordingId)
         etStartSec = findViewById(R.id.etStartSec)
         etLengthSec = findViewById(R.id.etLengthSec)
         btnReview = findViewById(R.id.btnReview)
         btnClear = findViewById(R.id.btnClear)
+
+        // if a recording was chosen in the list, put its ID into the form
+        val chosenId = intent.getIntExtra("recording_id", -1)
+        if (chosenId != -1) {
+            etRecordingId.setText(chosenId.toString())
+        }
 
         btnReview.setOnClickListener {
             val interval = readInterval()

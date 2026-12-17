@@ -2,9 +2,8 @@ package com.example.pulsepal
 
 import android.os.Bundle
 import android.widget.Button
-import androidx.appcompat.app.AppCompatActivity
 
-class EcgResultActivity : AppCompatActivity() {
+class EcgResultActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

@@ -11,14 +11,6 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <Button
-            android:id="@+id/btnProfile"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:layout_gravity="end"
-            android:contentDescription="@string/title_profile"
-            android:padding="0dp" />
-
         <TextView
             android:id="@+id/tvTitle"
             android:layout_width="match_parent"

@@ -95,7 +95,7 @@
 
     <!-- Recycler view -->
     <string name="recording_title">Recording %1$d</string>
-    <string name="recording_meta">ECG · lead II · 500 Hz</string>
+    <string name="recording_thumb_description">ECG preview</string>
     <string name="title_recordings">Recordings</string>
     <string name="button_choose_recording">Choose from list</string>
     <!-- Navigation drawer -->
@@ -106,4 +106,11 @@
     <string name="nav_sign_out">Sign out</string>
     <string name="nav_avatar_description">Profile picture</string>
     <string name="nav_no_name">No name yet</string>
+    <string name="menu_open_description">Open menu</string>
+    <string name="about_text">PulsePal helps students learn to read ECG signals. It loads recordings from the open VitalDB dataset (Lee HC et al., Scientific Data 2022, licence CC BY 4.0).\n\nIt is a learning tool, not for diagnosis.</string>
+    <string name="recording_duration">Duration: %1$d min</string>
+    <string name="recordings_count">Recordings: %1$d</string>
+    <string name="recordings_empty">No recordings</string>
+    <string name="button_add">Add</string>
+    <string name="button_delete">Delete</string>
 </resources>

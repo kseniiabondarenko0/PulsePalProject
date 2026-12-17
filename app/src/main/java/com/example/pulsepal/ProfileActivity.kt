@@ -3,25 +3,21 @@ package com.example.pulsepal
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
-import android.view.View
 import android.widget.Button
 import android.widget.EditText
-import android.widget.ProgressBar
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.pulsepal.firebase.FirestoreClass
 import com.example.pulsepal.firebase.UserProfile
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.launch
 
-class ProfileActivity : AppCompatActivity() {
+class ProfileActivity : BaseActivity() {
 
     private val firestore = FirestoreClass()
     private lateinit var etDisplayName: EditText
     private lateinit var etLanguage: EditText
     private lateinit var tvStatus: TextView
-    private lateinit var progress: ProgressBar
     private lateinit var btnSave: Button
     private lateinit var btnLoad: Button
     private lateinit var btnUpdate: Button
@@ -41,7 +37,6 @@ class ProfileActivity : AppCompatActivity() {
         etDisplayName = findViewById(R.id.etDisplayName)
         etLanguage = findViewById(R.id.etLanguage)
         tvStatus = findViewById(R.id.tvProfilePreview)
-        progress = findViewById(R.id.dataProgress)
         btnSave = findViewById(R.id.btnSave)
         btnLoad = findViewById(R.id.btnLoad)
         btnUpdate = findViewById(R.id.btnUpdate)
@@ -149,7 +144,6 @@ class ProfileActivity : AppCompatActivity() {
     }
 
     private fun setBusy(busy: Boolean) {
-        progress.visibility = if (busy) View.VISIBLE else View.GONE
         btnSave.isEnabled = !busy
         btnLoad.isEnabled = !busy
         btnUpdate.isEnabled = !busy
