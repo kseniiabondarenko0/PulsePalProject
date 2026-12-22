@@ -16,7 +16,8 @@ class RecordingAdapter(
     private val onListChanged: (Int) -> Unit,
 
     // called when an item is clicked
-    private val onItemClick: (Recording) -> Unit
+    private val onItemClick: (Recording) -> Unit,
+    private val onReviewClick: (Recording) -> Unit
 
 ) : RecyclerView.Adapter<RecordingAdapter.RecordingViewHolder>() {
 
@@ -26,6 +27,7 @@ class RecordingAdapter(
         val nameTextView: TextView = itemView.findViewById(R.id.nameTextView)
         val durationTextView: TextView = itemView.findViewById(R.id.durationTextView)
         val deleteButton: Button = itemView.findViewById(R.id.deleteButton)
+        val reviewButton: Button = itemView.findViewById(R.id.reviewButton)
     }
 
     // Creates a new item from the XML layout
@@ -46,6 +48,9 @@ class RecordingAdapter(
 
         holder.itemView.setOnClickListener {
             onItemClick(recording)
+        }
+        holder.reviewButton.setOnClickListener {
+            onReviewClick(recording)
         }
 
         holder.deleteButton.setOnClickListener {

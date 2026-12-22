@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Placeholder preview of an ECG fragment. Later it is replaced by a real piece of the recording. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp"
+    android:height="56dp"
+    android:viewportWidth="56"
+    android:viewportHeight="56">
+    <path
+        android:fillColor="@color/bg"
+        android:pathData="M12,0 L44,0 A12,12 0 0 1 56,12 L56,44 A12,12 0 0 1 44,56 L12,56 A12,12 0 0 1 0,44 L0,12 A12,12 0 0 1 12,0 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M0,28 H8 L12,28 L15,22 L19,34 L22,28 H27 L30,10 L34,46 L37,28 H42 L45,24 L48,28 H56"
+        android:strokeColor="@color/accent"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2" />
+</vector>

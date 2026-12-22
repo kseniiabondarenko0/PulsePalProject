@@ -29,6 +29,25 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <Button
+        android:id="@+id/allowNotifications"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="Allow notifications"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/addButton" />
+
+    <Button
+        android:id="@+id/showNow"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:enabled="false"
+        android:text="Show now"
+        app:layout_constraintStart_toEndOf="@id/allowNotifications"
+        app:layout_constraintTop_toTopOf="@id/allowNotifications" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recordingsRecyclerView"
         android:layout_width="0dp"
@@ -36,7 +55,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/addButton"
+        app:layout_constraintTop_toBottomOf="@id/allowNotifications"
         tools:listitem="@layout/item_recording" />
 
     <TextView

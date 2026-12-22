@@ -98,6 +98,7 @@
     <string name="recording_thumb_description">ECG preview</string>
     <string name="title_recordings">Recordings</string>
     <string name="button_choose_recording">Choose from list</string>
+    <string name="button_review_later">Review later</string>
     <!-- Navigation drawer -->
     <string name="nav_new_interval">New interval</string>
     <string name="nav_recordings">Recordings</string>
